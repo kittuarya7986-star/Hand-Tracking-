@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Draw</title>
+  <link rel="stylesheet" href="hand-tracking.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <p class="eyebrow">Webcam air draw project</p>
+      <h1>Air Draw</h1>
+      <p class="intro">
+        Draw in the air with your index finger. Open your palm over the canvas
+        to erase, or pinch once to switch color.
+      </p>
+
+      <div class="stats">
+        <div>
+          <span id="handStatus">Waiting</span>
+          <small>Hand status</small>
+        </div>
+        <div>
+          <span id="fingerCount">0</span>
+          <small>Fingers up</small>
+        </div>
+        <div>
+          <span id="gestureName">None</span>
+          <small>Mode</small>
+        </div>
+      </div>
+
+      <div class="tool-row">
+        <button class="tool active" style="--swatch:#22d3ee" data-color="#22d3ee" type="button"><span></span>Blue</button>
+        <button class="tool" style="--swatch:#fb7185" data-color="#fb7185" type="button"><span></span>Pink</button>
+        <button class="tool" style="--swatch:#a3e635" data-color="#a3e635" type="button"><span></span>Lime</button>
+        <button class="tool" id="clearButton" type="button">Clear</button>
+      </div>
+
+      <button id="startButton" type="button">Start camera</button>
+      <p class="hint">Camera access works best from localhost or a live website link.</p>
+    </section>
+
+    <section class="camera-card">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="paintCanvas"></canvas>
+      <canvas id="canvas"></canvas>
+      <div class="join-burst" id="joinBurst">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <strong>Canvas Clear</strong>
+      </div>
+      <div class="gesture-orb" id="gestureOrb"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="hand-tracking.js"></script>
+</body>
+</html>

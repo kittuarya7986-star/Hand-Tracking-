@@ -1,0 +1,348 @@
+:root {
+  --ink: #10131f;
+  --muted: #687086;
+  --paper: #f7f4ec;
+  --blue: #2563eb;
+  --cyan: #22d3ee;
+  --lime: #a3e635;
+  --rose: #fb7185;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 16% 18%, rgba(34, 211, 238, 0.25), transparent 24rem),
+    radial-gradient(circle at 80% 20%, rgba(163, 230, 53, 0.18), transparent 22rem),
+    linear-gradient(135deg, #10131f, #1e293b 58%, #080b12);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.78fr) minmax(360px, 1.22fr);
+  gap: clamp(24px, 5vw, 70px);
+  align-items: center;
+  min-height: 100vh;
+  padding: clamp(20px, 4vw, 58px);
+}
+
+.panel {
+  max-width: 570px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--lime);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(3rem, 7vw, 6.6rem);
+  line-height: 0.94;
+  letter-spacing: 0;
+}
+
+.intro,
+.hint {
+  color: rgba(247, 244, 236, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.stats div {
+  min-height: 92px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stats span {
+  display: block;
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 900;
+}
+
+.stats small {
+  color: rgba(247, 244, 236, 0.65);
+  font-weight: 800;
+}
+
+button {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--lime);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.24);
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.tool {
+  min-height: 40px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--paper);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+.tool.active {
+  color: var(--ink);
+  background: var(--swatch, var(--cyan));
+}
+
+.tool span {
+  display: inline-block;
+  width: 12px;
+  aspect-ratio: 1;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 18px var(--swatch);
+  vertical-align: -1px;
+}
+
+.camera-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  min-height: 360px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
+    #050811;
+  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.32);
+}
+
+video,
+#canvas,
+#paintCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+video {
+  opacity: 0;
+}
+
+#paintCanvas {
+  z-index: 2;
+}
+
+#canvas {
+  z-index: 3;
+}
+
+.gesture-orb {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  width: 74px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 36px rgba(34, 211, 238, 0.75);
+  opacity: 0.55;
+  transform: scale(0.85);
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.gesture-orb.pinching {
+  background: var(--rose);
+  box-shadow: 0 0 42px rgba(251, 113, 133, 0.8);
+  transform: scale(1.16);
+}
+
+.join-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 170px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 900;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+}
+
+.join-burst::before,
+.join-burst::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.join-burst::before {
+  background: radial-gradient(circle, rgba(163, 230, 53, 0.72), rgba(34, 211, 238, 0.34) 42%, transparent 70%);
+}
+
+.join-burst::after {
+  border: 4px solid rgba(255, 255, 255, 0.72);
+  transform: scale(0.45);
+}
+
+.join-burst strong {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+}
+
+.join-burst span {
+  position: absolute;
+  width: 12px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 18px var(--lime);
+}
+
+.join-burst span:nth-child(1) {
+  --x: -120px;
+  --y: -92px;
+}
+
+.join-burst span:nth-child(2) {
+  --x: 118px;
+  --y: -70px;
+}
+
+.join-burst span:nth-child(3) {
+  --x: -112px;
+  --y: 74px;
+}
+
+.join-burst span:nth-child(4) {
+  --x: 124px;
+  --y: 86px;
+}
+
+.join-burst span:nth-child(5) {
+  --x: 0;
+  --y: -136px;
+}
+
+.join-burst span:nth-child(6) {
+  --x: 0;
+  --y: 134px;
+}
+
+.join-burst.active {
+  animation: joinFlash 900ms ease-out forwards;
+}
+
+.join-burst.active::after {
+  animation: joinRing 900ms ease-out forwards;
+}
+
+.join-burst.active span {
+  animation: joinSpark 900ms ease-out forwards;
+}
+
+.camera-card.joining {
+  animation: cameraPulse 900ms ease-out;
+}
+
+@keyframes joinFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.45) rotate(16deg);
+  }
+}
+
+@keyframes joinRing {
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes joinSpark {
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.4);
+  }
+}
+
+@keyframes cameraPulse {
+  0%,
+  100% {
+    box-shadow: 0 34px 70px rgba(0, 0, 0, 0.32);
+  }
+  35% {
+    box-shadow: 0 0 46px rgba(163, 230, 53, 0.48), 0 34px 70px rgba(0, 0, 0, 0.32);
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .camera-card {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 540px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 14vw, 4rem);
+  }
+}
